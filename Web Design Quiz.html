@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Design Quiz</title>
+<meta name="claude:search" content="Game-style web design quiz with seven lecture chapters on Internet basics, HTML, forms and CSS. Players have three hearts, a countdown timer, speed bonus, streaks and star ratings in true/false and multiple choice rounds.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--d:#3b2553}
+body{margin:0;min-height:100vh;background:#2a1c3d radial-gradient(#45315e 3px,transparent 4px) 0 0/32px 32px;color:var(--d);font:17px/1.4 Fredoka,system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+h1{background:#f7bbd8;width:max-content;max-width:90%;margin:.5rem auto;padding:.2rem 1.2rem;border-radius:10px;box-shadow:4px 5px 0 var(--d);rotate:-2deg;font-size:1.6rem;text-align:center}
+p.sub{color:#fff;text-align:center}
+button{font:inherit;font-weight:600;color:var(--d);background:#fff;border:3px solid var(--d);border-radius:14px;box-shadow:4px 5px 0 var(--d);padding:.7rem 1rem;cursor:pointer}
+.ch{display:block;width:88%;margin:1rem 0;padding:1.1rem;border-radius:40px 10px;text-align:left;background:#f7bbd8}
+.ch:nth-of-type(even){margin-left:12%;background:#d9b8ef}
+.hud,.time{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.6rem 0}
+.pill{background:#fff;border-radius:30px;padding:.3rem .8rem;box-shadow:3px 4px 0 var(--d)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:10px;background:#fff;border-radius:3px}.dots .g{background:#3ddc97}.dots .r{background:#ff7b8a}
+.bar{flex:1;height:18px;background:#fff;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#f7bbd8 0 14px,#e6a5ee 14px 28px)}
+.card{margin-top:1.2rem;background:#fff;border-radius:40px 8px;padding:1.3rem;box-shadow:8px 8px 0 var(--d)}
+.card button{display:block;width:100%;margin:.8rem 0;text-align:left;overflow-wrap:anywhere}
+.card button:disabled{color:var(--d)}.card .ok{background:#3ddc97}.card .no{background:#ff9aa6}.card .next{background:#f7bbd8;width:auto}
+small{color:#8e82b8;font-weight:600}.big{font-size:3.5rem;font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.96)}}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes spin{from{opacity:0;transform:scale(0) rotate(-180deg)}}
+.card,.ch{animation:in .45s ease both}button{transition:translate .1s}button:active{translate:3px 4px}
+.card .ok{animation:pop .45s}.card .no{animation:shake .45s}.dots .g,.dots .r{animation:pop .4s}.card .big{animation:spin .7s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* sunset-ocean skin */
+:root{--d:#0d3b4c}
+body{background:#0f6e78 radial-gradient(#ffffff22 2px,transparent 3px) 0 0/22px 22px}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:11rem;height:11rem;animation:float 7s ease-in-out infinite alternate}
+body::before{top:8%;right:-4rem;background:#ffc94d;border-radius:42% 58% 63% 37%}
+body::after{bottom:6%;left:-4rem;background:#ff7f6a;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes float{to{translate:0 30px;rotate:25deg}}
+h1{background:#ffc94d;border-radius:40px;rotate:2deg}
+.ch{border-radius:18px 60px 60px 18px;background:#fff8ea;border-left:16px solid #ff7f6a}
+.ch:nth-of-type(even){background:#fff8ea;border-radius:60px 18px 18px 60px;border-left-width:3px;border-right:16px solid #ffc94d}
+.pill{border-radius:10px;rotate:-3deg}.pill:nth-child(even){rotate:3deg}
+.dots i{height:14px;border-radius:50%;flex:0 0 14px}.dots{justify-content:space-between}
+.card{background:#fff8ea;border-radius:24px;border-top:14px solid #ffc94d}
+.card button{border-radius:50px 14px}.card .next{background:#ff7f6a}
+.card .ok{background:#63d9a0}.card .no{background:#ff9d8c}
+small{color:#0f6e78}
+@media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important}}
+/* muted colors */
+:root{--d:#2f3a4a}
+body{background-color:#46546a;background-image:radial-gradient(#ffffff14 2px,transparent 3px)}
+body::before{background:#8fa3b8;opacity:.25}body::after{background:#b8a99a;opacity:.25}
+h1{background:#d9cbb8}
+.ch,.ch:nth-of-type(even){background:#f4f1ec}.ch{border-left-color:#8fa9a3}.ch:nth-of-type(even){border-right-color:#b59a9a}
+.card{background:#f4f1ec;border-top-color:#8fa9a3}.card .next{background:#d9cbb8}
+.card .ok{background:#a8cdb4}.card .no{background:#dcaaa5}.dots .g{background:#a8cdb4}.dots .r{background:#dcaaa5}
+.bar i{background:#8fa9a3}small{color:#5f7480}
+/* cute pastel */
+:root{--d:#6b4a7a}
+body{background-color:#fdeef6;background-image:none}
+body::before{content:"🌸";background:none;opacity:.8;font-size:5rem;right:-1rem;width:auto;height:auto;clip-path:none}
+body::after{content:"☁️";background:none;opacity:.8;font-size:6rem;left:-1rem;width:auto;height:auto;clip-path:none}
+h1{background:#ffd3e4}h1::before,h1::after{content:none}
+p.sub{color:#6b4a7a}
+button{border-width:2px;border-color:#d9b3e0;box-shadow:0 5px 0 #e8c9ee;border-radius:30px}
+.ch,.ch:nth-of-type(even){border:2px solid #d9b3e0;border-radius:36px;background:#fff}.ch:nth-of-type(3n+1){background:#ffe3ee}.ch:nth-of-type(3n+2){background:#efe4ff}.ch:nth-of-type(3n){background:#dff5ec}
+.pill{box-shadow:0 4px 0 #e8c9ee}
+.card{background:#fff;border:3px solid #f4c6dd;border-radius:36px;box-shadow:0 8px 0 #e8c9ee}
+.card button{border-radius:30px}.card .next{background:#ffd3e4}.card .ok{background:#c5efd9}.card .no{background:#ffc9cf}
+.dots .g{background:#8fdcb6}.dots .r{background:#ff9fb0}.dots i{box-shadow:0 0 0 2px #e8c9ee}
+small{color:#a77bb5}
+/* no emoji decor: small soft circles */
+body::before,body::after{content:"";font-size:0;width:4rem;height:4rem;border-radius:50%;background:#f4c6dd;opacity:.45;right:-1.5rem;left:auto}
+body::after{background:#dcd0f5;left:-1.5rem;right:auto}
+.pill{rotate:0deg;font-size:.95rem}.card .big{color:#c97fa8}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D=[
+[`The Internet connects hundreds of thousands of networks worldwide~T
+The Internet is owned by one company~F
+The popular term for the Internet is “information highway”~T
+The Internet was originally developed by the Department of Defense~T
+The Internet and the Web are the same thing~F
+A collection of linked pages with a common theme is a Web site~T
+A Web browser makes your computer work as a Web client~T
+Web servers are used to browse the Web by the user~F
+An IP address consists of four parts~T
+Each part of an IP address ranges from 0 to 999~F
+DNS coordinates IP addresses and domain names~T
+Domain names are read hierarchically from right to left~T
+A URL gives the exact location of a Web page~T
+Email is one of the uses of the Internet~T
+An ISP sells permanent ownership of the Internet~F`,
+`TCP/IP stands for~Transmission Control Protocol/Internet Protocol~Transfer Connection Protocol/Internet Path~Text Control Program/Internet Page
+The main page of a Web site is called~home page~server page~index server
+Which is a Web browser?~Netscape Navigator~Prodigy~AT&T Networks
+ISP stands for~Internet Service Provider~Internet Server Program~Internal System Protocol
+The Web consists of information organized into~Web pages~IP addresses~modems
+IP stands for~Internet Protocol~Internal Page~Internet Provider
+Which is a valid IP address?~106.29.242.17~300.12.1.5~10.20.30
+The possible number of IPv4 addresses is about~4.2 billion~4.2 million~256 thousand
+URL stands for~Uniform Resource Locator~Universal Reference Link~Unified Route Language
+In http://www.site.org/a/index.htm the protocol is~http~www.site.org~index.htm
+In gsb.uchicago.edu, “edu” indicates~an educational institution~a file name~a protocol
+HTTP stands for~Hypertext Transfer Protocol~Hyper Transmission Text Program~High Text Transfer Path
+The computer running DNS software is a~domain name server~Web client~browser
+Which is NOT part of a URL?~the user's password manager~transfer protocol~domain name
+Students at a university can access the Internet through~the organization's LAN~a printer~a text editor`],
+[`HTML stands for HyperText Markup Language~T
+HTML pages end with .htm or .html~T
+A tag is enclosed in angle brackets~T
+Every HTML tag must have a closing tag~F
+HTML tags are case sensitive~F
+NotePad can be used to write HTML~T
+The title appears inside the BODY~F
+Bookmarks use the page TITLE~T
+A closing tag contains a forward slash~T
+Comments appear on the Web page~F
+BGCOLOR sets the background color~T
+The TEXT attribute of BODY sets text color~T
+The ALT attribute shows text instead of an image~T
+<BR> starts a new paragraph with a closing </BR>~F
+<marquee> scrolls text across the screen~T`,
+`Which tag makes text bold?~<B>~<I>~<U>
+Which tag underlines text?~<U>~<I>~<P>
+Which tag makes italic text?~<I>~<B>~<BR>
+Which tag creates a line break?~<BR>~<P>~<HR>
+FONT SIZE values range from~1 to 7~1 to 100~0 to 5
+Which changes the font type?~FACE~TYPE~NAME
+The largest heading is~<H1>~<H7>~<head>
+Which centers a heading?~ALIGN=CENTER~TEXT=CENTER~POS=MIDDLE
+A comment is written as~<!-- note -->~// note~<comment note>
+Which inserts an image?~<IMG SRC="a.jpg">~<IMAGE HREF="a.jpg">~<PIC="a.jpg">
+Which adds a border to an image?~BORDER=n~EDGE=n~FRAME=n
+Which marquee attribute counts repetitions?~loop~direction~width
+Which sets the marquee movement side?~direction~bgcolor~loop
+<P> formatting applies to~a whole paragraph~single letters only~the title bar
+Which sets the base text size?~<BASEFONT SIZE=n>~<TEXTSIZE=n>~<BODY SIZE=n>`],
+[`Tables arrange data into rows and columns~T
+<tr> defines a table cell~F
+<td> stands for table data~T
+<th> text is bold and centered by default~T
+cellspacing is the space between cells~T
+cellpadding is the space between cells~F
+colspan merges columns~T
+rowspan merges columns~F
+<ul> creates an ordered list~F
+The default ul bullet is a disc~T
+<ol> is used when order matters~T
+<ol start="17"> begins numbering at 17~T
+<dt> describes the term and <dd> defines the term name~F
+Lists can be nested~T
+An image can be used as a link~T`,
+`Which tag creates a table?~<table>~<tab>~<tbody-row>
+Which defines a table row?~<tr>~<td>~<th>
+Which defines a header cell?~<th>~<head>~<tr>
+Space between cell border and content is~cellpadding~cellspacing~border
+To merge two rows use~rowspan~colspan~cellspacing
+HTML provides how many list types?~3~2~5
+Which is a list type?~Description list~Table list~Link list
+List items in ul and ol use~<li>~<dt>~<item>
+Which ul type is valid?~square~triangle~star
+Which ol type gives uppercase letters?~A~a~1
+Which ol type gives lowercase roman?~i~I~a
+The description list tag is~<dl>~<ul>~<ld>
+The link tag is~<a>~<link-to>~<url>
+The link address is put in~href~src~alt
+To make an image a link~put <img> inside <a>~put <a> inside src~use <imglink>`],
+[`Forms are used to input data from users~T
+Forms should be embedded inside each other~F
+A document can have several forms~T
+The default METHOD is GET~T
+With GET, input arrives in QUERY_STRING after “?”~T
+ACTION specifies where the form is submitted~T
+Checkboxes allow selecting several values~T
+Radio buttons allow selecting many options of one group~F
+Radio buttons in one group share the same name~T
+Password input hides the typed text~T
+RESET sends the form to the server~F
+textarea allows multiple lines~T
+<legend> is the caption of a fieldset~T
+SELECT creates a pull-down menu~T
+<label> is useful for screen readers~T`,
+`The form attributes include~ACTION, METHOD, ENCTYPE~SRC, ALT, BORDER~ROWS, COLS, SPAN
+With POST, the script receives data in~standard input~the URL only~the page title
+If ACTION is missing, the URL used is~the current document~the home page~none, it errors
+Which mails form data?~MAILTO~SENDTO~POSTMAIL
+Most used form element~<input>~<legend>~<option>
+The input appearance depends on~type~name~value
+Single-line text field type~text~textarea~line
+Type for multiple choices~checkbox~radio~password
+Type for exactly one choice~radio~checkbox~range
+Which limits number of characters?~maxlength~size~cols
+Button that restores initial values~reset~submit~button
+textarea size is set by~rows and cols~width and size~span
+Which groups related form data?~<fieldset>~<legend>~<label>
+List items in a select use~<option>~<li>~<item>
+Which allows choosing more than one in SELECT?~multiple~selected~size`],
+[`CSS stands for Cascading Style Sheets~T
+CSS is a W3C standard~T
+HTML is for style and CSS is for structure~F
+A CSS rule is selector {property: value;}~T
+The universal selector is #~F
+The id selector starts with #~T
+Internal CSS uses <style> in the head~T
+External CSS files end with .css~T
+External CSS is efficient for large sites~T
+Inline CSS uses selectors~F
+Inline CSS is recommended for large sites~F
+Inline styles have the highest priority~T
+External rules override internal <style> rules (lecture priority)~F
+CSS makes maintenance easier~T
+CSS can set borders and background images~T`,
+`CSS describes the~presentation of HTML elements~structure of the database~server protocol
+In h1 {color:red;} “color” is the~property~selector~value
+In h1 {color:red;} “h1” is the~selector~property~value
+In h1 {color:red;} “red” is the~value~property~selector
+Which selects all elements?~*~#~.
+Which selects id="para1"?~#para1~.para1~para1*
+h1 {…} is an~element selector~id selector~attribute selector
+How many selector categories are listed?~5~3~7
+Ways to add CSS~3~2~4
+Which links an external file?~<link rel="stylesheet" href="style.css">~<style src="style.css">~<css file="style.css">
+Inline CSS uses the attribute~style~class-style~css
+Selectors based on a state are~pseudo-class~pseudo-element~combinator
+Selecting part of an element uses~pseudo-elements~id~universal
+The link tag is placed in~<head>~<body> end only~<title>
+Which is a benefit of CSS?~pages load faster~replaces HTML~creates IP addresses`],
+[`The class selector starts with a period~T
+h1.black targets every element with class black~F
+ul em applies to em inside ul~T
+body > p applies only to direct children of body~T
+Grouped selectors are separated by commas~T
+Attribute selectors use particular attributes~T
+font-style can make text italic~T
+font-variant creates small-caps~T
+font-weight changes text size~F
+font is a shorthand property~T
+CSS color can be written as hex~T
+background-color sets the text color~F
+text-align can center text~T
+text-transform: uppercase capitalizes all letters~T
+word-spacing sets space between letters~F`,
+`Which changes the font face?~font-family~font-face-type~font-style
+Which changes boldness?~font-weight~font-size~font-variant
+Which changes text size?~font-size~text-size~font-weight
+ul em {…} is a~descendant selector~child selector~class selector
+body > p is a~child selector~descendant selector~grouping selector
+h1,h2,h3 {…} is~grouping~nesting~descendant
+.black {…} selects~elements with class black~id black~the tag black
+Which sets text color?~color~text-color~font-color
+Valid short hex color~#F00~&F00~F00#
+Valid RGB color~rgb(0,0,255)~rgb{0;0;255}~color(0,255)
+Which adds a background image?~background-image~image-src~bg-picture
+To stop background repetition~background-repeat: no-repeat~background: single~repeat: none
+text-transform: capitalize affects~first letter of each word~all letters~no letters
+letter-spacing controls space between~letters~lines~paragraphs
+Which places text at the right?~text-align:right~align-text:end-right~font-align:right`],
+[`border-collapse has values collapse and separate~T
+separate merges adjacent borders into one~F
+width: 100% can set the table width~T
+The height property can be applied to th~T
+th {color: white;} makes the header background white~F
+background-color can color table headers~T
+<caption> gives a table a title~T
+list-style-type sets the list marker~T
+upper-roman is used with ordered lists for I, II, III~T
+lower-alpha gives A, B, C~F
+list-style-image uses an image as marker~T
+Styles on <ul> affect the entire list~T
+Styles on <li> affect the individual items~T
+CSS can set image width and height~T
+border:0px shows a thick image border~F`,
+`Which merges table borders?~border-collapse: collapse~border-merge: yes~border-collapse: separate
+A dotted border is set by~border-style: dotted~border-type: dots~border-width: dotted
+Space inside a cell is set by~padding~margin-cell~border-color
+Which sets border thickness?~border-width~border-style~border-size-type
+Header height 70px~th {height: 70px;}~th {size: 70;}~tr {width: 70px;}
+table, th, td {border: 1px solid black;} draws~black 1px borders~no borders~dashed borders
+ul.a {list-style-type: circle;} applies to~ul with class a~every a link~ul with id a
+Which is an unordered marker?~square~upper-roman~lower-alpha
+ol.d {list-style-type: lower-alpha;} shows~a, b, c~i, ii, iii~1, 2, 3
+Correct image marker syntax~list-style-image: url('a.gif');~list-image: src('a.gif');~list-style: img=a.gif;
+ol li {margin-left: 35px;} affects~items of ordered lists~the whole page~unordered items
+border:3px dashed red gives~a red dashed border~a red solid border~a dotted 1px border
+Which sets image width?~width~size-x~length
+height:50% sets the image~height as a percentage~width to 50px~border to 50%
+The background property in ol {…} colors~the list background~the text only~the page title`]];
+const N=['Internet & Web','Introduction to HTML','Tables, Lists & Links','HTML Forms','CSS Introduction','Styling with CSS','CSS Tables & Lists'];
+const I=['🌐','🏷️','🔗','🧾','🎨','🖌️','📊'];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const app=document.getElementById('app');let G,tick,mute=false,ac;
+function el(t,x,p=app,c){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e}
+function btn(x,f,p=app,c){const b=el('button',x,p,c);b.onclick=f;return b}
+// soft chime: each note fades in and out so there is no click
+function chime(good){if(mute)return;try{ac=ac||new AudioContext();ac.resume();(good?[523.25,659.25,783.99]:[329.63,261.63]).forEach((f,k)=>{const t=ac.currentTime+k*(good?.09:.16),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch(e){}}
+function clear(){app.textContent='';scrollTo(0,0)}
+function sound(p){const b=btn(mute?'Sound off':'Sound on',()=>{mute=!mute;b.textContent=mute?'Sound off':'Sound on'},p,'pill')}
+function home(){clear();sound(app);el('h1','Web Design Quiz');el('p','Pick a chapter. No time limit. Streaks earn more points.',app,'sub');
+N.forEach((n,i)=>btn(`${I[i]}  Chapter ${i+1} · ${n}`,()=>rounds(i),app,'ch'))}
+function rounds(i){clear();el('h1',`Chapter ${i+1}`);el('p',N[i],app,'sub');
+[0,1,2].forEach(r=>btn(`Round ${r+1} · 10 questions`,()=>start(i,r),app,'ch'));btn('Main menu',home)}
+function start(i,r){const qs=D[i].flatMap((block,k)=>block.split('\n').slice(r*5,r*5+5).map(line=>{const [q,...o]=line.split('~');
+return{q,type:k?'Multiple Choice':'True or False',right:k?o[0]:(o[0]=='T'?'True':'False'),opts:k?mix(o):['True','False']}}));
+G={i,r,qs:mix(qs),n:0,score:0,streak:0,best:0,ok:0,marks:[]};ask()}
+function ask(){clear();const x=G.qs[G.n],hud=el('div','',app,'hud');
+const sc=el('span',`Score ${G.score}`,hud,'pill');el('span',`Streak ${G.streak}`,hud,'pill');sound(hud);
+const dots=el('div','',app,'dots');for(let k=0;k<10;k++)el('i','',dots,G.marks[k]||'');
+const c=el('div','',app,'card');el('small',`${x.type} · ${G.n+1} of 10`,c);el('h2',x.q,c);
+let done=false;
+const answer=pick=>{if(done)return;done=true;const good=pick===x.right;let msg;
+if(good){G.streak++;G.ok++;const pts=100+(G.streak-1)*10;G.score+=pts;msg=`Correct! +${pts}`}
+else{G.streak=0;msg=`Wrong! Answer: ${x.right}`}
+G.best=Math.max(G.best,G.streak);G.marks[G.n]=good?'g':'r';dots.children[G.n].className=G.marks[G.n];sc.textContent=`Score ${G.score}`;
+hud.children[1].textContent=`Streak ${G.streak}`;chime(good);
+bs.forEach((b,k)=>{b.disabled=true;if(x.opts[k]===x.right)b.className='ok';else if(x.opts[k]===pick)b.className='no'});
+el('p',msg,c);const last=G.n==9;btn(last?'See results':'Next question',()=>{if(last)finish();else{G.n++;ask()}},c,'next')};
+const bs=x.opts.map((o,k)=>btn(`${x.opts.length>2?'ABC'[k]:o[0]}  ·  ${o}`,()=>answer(o),c));}
+function finish(){clear();const c=el('div','',app,'card'),stars=G.ok>=9?3:G.ok>=7?2:G.ok>=5?1:0;
+el('div','★'.repeat(stars)||'Keep going',c,'big');el('h2','Quiz complete',c);el('div',G.score,c,'big');el('small',`Correct ${G.ok} of 10 · Best streak ${G.best}`,c);
+btn('Play again',()=>start(G.i,G.r),c,'next');btn('Main menu',home,c,'next')}
+home();
+</script>
+</body>
+</html>
