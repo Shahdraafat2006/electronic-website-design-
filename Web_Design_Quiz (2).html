@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Design Quiz</title>
+<meta name="claude:search" content="Web design quiz with seven lecture chapters on Internet basics, HTML, forms and CSS. True/false and multiple choice rounds with Arabic explanations for wrong answers, star ratings and saved chapter scores.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--d:#3b2553}
+body{margin:0;min-height:100vh;background:#2a1c3d radial-gradient(#45315e 3px,transparent 4px) 0 0/32px 32px;color:var(--d);font:17px/1.4 Fredoka,system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+h1{background:#f7bbd8;width:max-content;max-width:90%;margin:.5rem auto;padding:.2rem 1.2rem;border-radius:10px;box-shadow:4px 5px 0 var(--d);rotate:-2deg;font-size:1.6rem;text-align:center}
+p.sub{color:#fff;text-align:center}
+button{font:inherit;font-weight:600;color:var(--d);background:#fff;border:3px solid var(--d);border-radius:14px;box-shadow:4px 5px 0 var(--d);padding:.7rem 1rem;cursor:pointer}
+.ch{display:block;width:88%;margin:1rem 0;padding:1.1rem;border-radius:40px 10px;text-align:left;background:#f7bbd8}
+.ch:nth-of-type(even){margin-left:12%;background:#d9b8ef}
+.hud,.time{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.6rem 0}
+.pill{background:#fff;border-radius:30px;padding:.3rem .8rem;box-shadow:3px 4px 0 var(--d)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:10px;background:#fff;border-radius:3px}.dots .g{background:#3ddc97}.dots .r{background:#ff7b8a}
+.bar{flex:1;height:18px;background:#fff;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#f7bbd8 0 14px,#e6a5ee 14px 28px)}
+.card{margin-top:1.2rem;background:#fff;border-radius:40px 8px;padding:1.3rem;box-shadow:8px 8px 0 var(--d)}
+.card button{display:block;width:100%;margin:.8rem 0;text-align:left;overflow-wrap:anywhere}
+.card button:disabled{color:var(--d)}.card .ok{background:#3ddc97}.card .no{background:#ff9aa6}.card .next{background:#f7bbd8;width:auto}
+small{color:#8e82b8;font-weight:600}.big{font-size:3.5rem;font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.96)}}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes spin{from{opacity:0;transform:scale(0) rotate(-180deg)}}
+.card,.ch{animation:in .45s ease both}button{transition:translate .1s}button:active{translate:3px 4px}
+.card .ok{animation:pop .45s}.card .no{animation:shake .45s}.dots .g,.dots .r{animation:pop .4s}.card .big{animation:spin .7s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* sunset-ocean skin */
+:root{--d:#0d3b4c}
+body{background:#0f6e78 radial-gradient(#ffffff22 2px,transparent 3px) 0 0/22px 22px}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:11rem;height:11rem;animation:float 7s ease-in-out infinite alternate}
+body::before{top:8%;right:-4rem;background:#ffc94d;border-radius:42% 58% 63% 37%}
+body::after{bottom:6%;left:-4rem;background:#ff7f6a;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes float{to{translate:0 30px;rotate:25deg}}
+h1{background:#ffc94d;border-radius:40px;rotate:2deg}
+.ch{border-radius:18px 60px 60px 18px;background:#fff8ea;border-left:16px solid #ff7f6a}
+.ch:nth-of-type(even){background:#fff8ea;border-radius:60px 18px 18px 60px;border-left-width:3px;border-right:16px solid #ffc94d}
+.pill{border-radius:10px;rotate:-3deg}.pill:nth-child(even){rotate:3deg}
+.dots i{height:14px;border-radius:50%;flex:0 0 14px}.dots{justify-content:space-between}
+.card{background:#fff8ea;border-radius:24px;border-top:14px solid #ffc94d}
+.card button{border-radius:50px 14px}.card .next{background:#ff7f6a}
+.card .ok{background:#63d9a0}.card .no{background:#ff9d8c}
+small{color:#0f6e78}
+@media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important}}
+/* muted colors */
+:root{--d:#2f3a4a}
+body{background-color:#46546a;background-image:radial-gradient(#ffffff14 2px,transparent 3px)}
+body::before{background:#8fa3b8;opacity:.25}body::after{background:#b8a99a;opacity:.25}
+h1{background:#d9cbb8}
+.ch,.ch:nth-of-type(even){background:#f4f1ec}.ch{border-left-color:#8fa9a3}.ch:nth-of-type(even){border-right-color:#b59a9a}
+.card{background:#f4f1ec;border-top-color:#8fa9a3}.card .next{background:#d9cbb8}
+.card .ok{background:#a8cdb4}.card .no{background:#dcaaa5}.dots .g{background:#a8cdb4}.dots .r{background:#dcaaa5}
+.bar i{background:#8fa9a3}small{color:#5f7480}
+/* cute pastel */
+:root{--d:#6b4a7a}
+body{background-color:#fdeef6;background-image:none}
+body::before{content:"🌸";background:none;opacity:.8;font-size:5rem;right:-1rem;width:auto;height:auto;clip-path:none}
+body::after{content:"☁️";background:none;opacity:.8;font-size:6rem;left:-1rem;width:auto;height:auto;clip-path:none}
+h1{background:#ffd3e4}h1::before,h1::after{content:none}
+p.sub{color:#6b4a7a}
+button{border-width:2px;border-color:#d9b3e0;box-shadow:0 5px 0 #e8c9ee;border-radius:30px}
+.ch,.ch:nth-of-type(even){border:2px solid #d9b3e0;border-radius:36px;background:#fff}.ch:nth-of-type(3n+1){background:#ffe3ee}.ch:nth-of-type(3n+2){background:#efe4ff}.ch:nth-of-type(3n){background:#dff5ec}
+.pill{box-shadow:0 4px 0 #e8c9ee}
+.card{background:#fff;border:3px solid #f4c6dd;border-radius:36px;box-shadow:0 8px 0 #e8c9ee}
+.card button{border-radius:30px}.card .next{background:#ffd3e4}.card .ok{background:#c5efd9}.card .no{background:#ffc9cf}
+.dots .g{background:#8fdcb6}.dots .r{background:#ff9fb0}.dots i{box-shadow:0 0 0 2px #e8c9ee}
+small{color:#a77bb5}
+/* no emoji decor: small soft circles */
+body::before,body::after{content:"";font-size:0;width:4rem;height:4rem;border-radius:50%;background:#f4c6dd;opacity:.45;right:-1.5rem;left:auto}
+body::after{background:#dcd0f5;left:-1.5rem;right:auto}
+.pill{rotate:0deg;font-size:.95rem}.card .big{color:#c97fa8}
+.card .q{font-size:1.3rem;line-height:1.5;overflow-wrap:anywhere}code{font:600 .9em ui-monospace,monospace;background:#f6ecfa;border-radius:8px;padding:.1rem .35rem;overflow-wrap:anywhere}code.long{display:block;margin:.5rem 0;padding:.7rem .8rem;text-align:left;font-size:.82em;white-space:pre-wrap}.rh{text-align:center}.dots i.r{cursor:pointer;outline:3px solid #6b4a7a;outline-offset:1px}.rv{overflow-wrap:anywhere}.card.good{border-top-color:#63d9a0}.card.bad{border-top-color:#ff7f8a}
+.back{display:block;width:100%;margin:1.4rem 0 .5rem;background:#6b4a7a;color:#fff;border-color:#6b4a7a;font-size:1.15rem}
+.ar{background:#fff4d6;border-radius:14px;padding:.7rem .9rem}.ch small{display:block}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D=[
+[`The Internet connects hundreds of thousands of networks worldwide~T
+The Internet is owned by one company~F
+The popular term for the Internet is “information highway”~T
+The Internet was originally developed by the Department of Defense~T
+The Internet and the Web are the same thing~F
+A collection of linked pages with a common theme is a Web site~T
+A Web browser makes your computer work as a Web client~T
+Web servers are used to browse the Web by the user~F
+An IP address consists of four parts~T
+Each part of an IP address ranges from 0 to 999~F
+DNS coordinates IP addresses and domain names~T
+Domain names are read hierarchically from right to left~T
+A URL gives the exact location of a Web page~T
+Email is one of the uses of the Internet~T
+An ISP sells permanent ownership of the Internet~F`,
+`TCP/IP stands for~Transmission Control Protocol/Internet Protocol~Transfer Connection Protocol/Internet Path~Text Control Program/Internet Page
+The main page of a Web site is called~home page~server page~index server
+Which is a Web browser?~Netscape Navigator~Prodigy~AT&T Networks
+ISP stands for~Internet Service Provider~Internet Server Program~Internal System Protocol
+The Web consists of information organized into~Web pages~IP addresses~modems
+IP stands for~Internet Protocol~Internal Page~Internet Provider
+Which is a valid IP address?~106.29.242.17~300.12.1.5~10.20.30
+The possible number of IPv4 addresses is about~4.2 billion~4.2 million~256 thousand
+URL stands for~Uniform Resource Locator~Universal Reference Link~Unified Route Language
+In http://www.site.org/a/index.htm the protocol is~http~www.site.org~index.htm
+In gsb.uchicago.edu, “edu” indicates~an educational institution~a file name~a protocol
+HTTP stands for~Hypertext Transfer Protocol~Hyper Transmission Text Program~High Text Transfer Path
+The computer running DNS software is a~domain name server~Web client~browser
+Which is NOT part of a URL?~the user's password manager~transfer protocol~domain name
+Students at a university can access the Internet through~the organization's LAN~a printer~a text editor`],
+[`HTML stands for HyperText Markup Language~T
+HTML pages end with .htm or .html~T
+A tag is enclosed in angle brackets~T
+Every HTML tag must have a closing tag~F
+HTML tags are case sensitive~F
+NotePad can be used to write HTML~T
+The title appears inside the BODY~F
+Bookmarks use the page TITLE~T
+A closing tag contains a forward slash~T
+Comments appear on the Web page~F
+BGCOLOR sets the background color~T
+The TEXT attribute of BODY sets text color~T
+The ALT attribute shows text instead of an image~T
+<BR> starts a new paragraph with a closing </BR>~F
+<marquee> scrolls text across the screen~T`,
+`Which tag makes text bold?~<B>~<I>~<U>
+Which tag underlines text?~<U>~<I>~<P>
+Which tag makes italic text?~<I>~<B>~<BR>
+Which tag creates a line break?~<BR>~<P>~<HR>
+FONT SIZE values range from~1 to 7~1 to 100~0 to 5
+Which changes the font type?~FACE~TYPE~NAME
+The largest heading is~<H1>~<H7>~<head>
+Which centers a heading?~ALIGN=CENTER~TEXT=CENTER~POS=MIDDLE
+A comment is written as~<!-- note -->~// note~<comment note>
+Which inserts an image?~<IMG SRC="a.jpg">~<IMAGE HREF="a.jpg">~<PIC="a.jpg">
+Which adds a border to an image?~BORDER=n~EDGE=n~FRAME=n
+Which marquee attribute counts repetitions?~loop~direction~width
+Which sets the marquee movement side?~direction~bgcolor~loop
+<P> formatting applies to~a whole paragraph~single letters only~the title bar
+Which sets the base text size?~<BASEFONT SIZE=n>~<TEXTSIZE=n>~<BODY SIZE=n>`],
+[`Tables arrange data into rows and columns~T
+<tr> defines a table cell~F
+<td> stands for table data~T
+<th> text is bold and centered by default~T
+cellspacing is the space between cells~T
+cellpadding is the space between cells~F
+colspan merges columns~T
+rowspan merges columns~F
+<ul> creates an ordered list~F
+The default ul bullet is a disc~T
+<ol> is used when order matters~T
+<ol start="17"> begins numbering at 17~T
+<dt> describes the term and <dd> defines the term name~F
+Lists can be nested~T
+An image can be used as a link~T`,
+`Which tag creates a table?~<table>~<tab>~<tbody-row>
+Which defines a table row?~<tr>~<td>~<th>
+Which defines a header cell?~<th>~<head>~<tr>
+Space between cell border and content is~cellpadding~cellspacing~border
+To merge two rows use~rowspan~colspan~cellspacing
+HTML provides how many list types?~3~2~5
+Which is a list type?~Description list~Table list~Link list
+List items in ul and ol use~<li>~<dt>~<item>
+Which ul type is valid?~square~triangle~star
+Which ol type gives uppercase letters?~A~a~1
+Which ol type gives lowercase roman?~i~I~a
+The description list tag is~<dl>~<ul>~<ld>
+The link tag is~<a>~<link-to>~<url>
+The link address is put in~href~src~alt
+To make an image a link~put <img> inside <a>~put <a> inside src~use <imglink>`],
+[`Forms are used to input data from users~T
+Forms should be embedded inside each other~F
+A document can have several forms~T
+The default METHOD is GET~T
+With GET, input arrives in QUERY_STRING after “?”~T
+ACTION specifies where the form is submitted~T
+Checkboxes allow selecting several values~T
+Radio buttons allow selecting many options of one group~F
+Radio buttons in one group share the same name~T
+Password input hides the typed text~T
+RESET sends the form to the server~F
+textarea allows multiple lines~T
+<legend> is the caption of a fieldset~T
+SELECT creates a pull-down menu~T
+<label> is useful for screen readers~T`,
+`The form attributes include~ACTION, METHOD, ENCTYPE~SRC, ALT, BORDER~ROWS, COLS, SPAN
+With POST, the script receives data in~standard input~the URL only~the page title
+If ACTION is missing, the URL used is~the current document~the home page~none, it errors
+Which mails form data?~MAILTO~SENDTO~POSTMAIL
+Most used form element~<input>~<legend>~<option>
+The input appearance depends on~type~name~value
+Single-line text field type~text~textarea~line
+Type for multiple choices~checkbox~radio~password
+Type for exactly one choice~radio~checkbox~range
+Which limits number of characters?~maxlength~size~cols
+Button that restores initial values~reset~submit~button
+textarea size is set by~rows and cols~width and size~span
+Which groups related form data?~<fieldset>~<legend>~<label>
+List items in a select use~<option>~<li>~<item>
+Which allows choosing more than one in SELECT?~multiple~selected~size`],
+[`CSS stands for Cascading Style Sheets~T
+CSS is a W3C standard~T
+HTML is for style and CSS is for structure~F
+A CSS rule is selector {property: value;}~T
+The universal selector is #~F
+The id selector starts with #~T
+Internal CSS uses <style> in the head~T
+External CSS files end with .css~T
+External CSS is efficient for large sites~T
+Inline CSS uses selectors~F
+Inline CSS is recommended for large sites~F
+Inline styles have the highest priority~T
+External rules override internal <style> rules (lecture priority)~F
+CSS makes maintenance easier~T
+CSS can set borders and background images~T`,
+`CSS describes the~presentation of HTML elements~structure of the database~server protocol
+In h1 {color:red;} “color” is the~property~selector~value
+In h1 {color:red;} “h1” is the~selector~property~value
+In h1 {color:red;} “red” is the~value~property~selector
+Which selects all elements?~*~#~.
+Which selects id="para1"?~#para1~.para1~para1*
+h1 {…} is an~element selector~id selector~attribute selector
+How many selector categories are listed?~5~3~7
+Ways to add CSS~3~2~4
+Which links an external file?~<link rel="stylesheet" href="style.css">~<style src="style.css">~<css file="style.css">
+Inline CSS uses the attribute~style~class-style~css
+Selectors based on a state are~pseudo-class~pseudo-element~combinator
+Selecting part of an element uses~pseudo-elements~id~universal
+The link tag is placed in~<head>~<body> end only~<title>
+Which is a benefit of CSS?~pages load faster~replaces HTML~creates IP addresses`],
+[`The class selector starts with a period~T
+h1.black targets every element with class black~F
+ul em applies to em inside ul~T
+body > p applies only to direct children of body~T
+Grouped selectors are separated by commas~T
+Attribute selectors use particular attributes~T
+font-style can make text italic~T
+font-variant creates small-caps~T
+font-weight changes text size~F
+font is a shorthand property~T
+CSS color can be written as hex~T
+background-color sets the text color~F
+text-align can center text~T
+text-transform: uppercase capitalizes all letters~T
+word-spacing sets space between letters~F`,
+`Which changes the font face?~font-family~font-face-type~font-style
+Which changes boldness?~font-weight~font-size~font-variant
+Which changes text size?~font-size~text-size~font-weight
+ul em {…} is a~descendant selector~child selector~class selector
+body > p is a~child selector~descendant selector~grouping selector
+h1,h2,h3 {…} is~grouping~nesting~descendant
+.black {…} selects~elements with class black~id black~the tag black
+Which sets text color?~color~text-color~font-color
+Valid short hex color~#F00~&F00~F00#
+Valid RGB color~rgb(0,0,255)~rgb{0;0;255}~color(0,255)
+Which adds a background image?~background-image~image-src~bg-picture
+To stop background repetition~background-repeat: no-repeat~background: single~repeat: none
+text-transform: capitalize affects~first letter of each word~all letters~no letters
+letter-spacing controls space between~letters~lines~paragraphs
+Which places text at the right?~text-align:right~align-text:end-right~font-align:right`],
+[`border-collapse has values collapse and separate~T
+separate merges adjacent borders into one~F
+width: 100% can set the table width~T
+The height property can be applied to th~T
+th {color: white;} makes the header background white~F
+background-color can color table headers~T
+<caption> gives a table a title~T
+list-style-type sets the list marker~T
+upper-roman is used with ordered lists for I, II, III~T
+lower-alpha gives A, B, C~F
+list-style-image uses an image as marker~T
+Styles on <ul> affect the entire list~T
+Styles on <li> affect the individual items~T
+CSS can set image width and height~T
+border:0px shows a thick image border~F`,
+`Which merges table borders?~border-collapse: collapse~border-merge: yes~border-collapse: separate
+A dotted border is set by~border-style: dotted~border-type: dots~border-width: dotted
+Space inside a cell is set by~padding~margin-cell~border-color
+Which sets border thickness?~border-width~border-style~border-size-type
+Header height 70px~th {height: 70px;}~th {size: 70;}~tr {width: 70px;}
+table, th, td {border: 1px solid black;} draws~black 1px borders~no borders~dashed borders
+ul.a {list-style-type: circle;} applies to~ul with class a~every a link~ul with id a
+Which is an unordered marker?~square~upper-roman~lower-alpha
+ol.d {list-style-type: lower-alpha;} shows~a, b, c~i, ii, iii~1, 2, 3
+Correct image marker syntax~list-style-image: url('a.gif');~list-image: src('a.gif');~list-style: img=a.gif;
+ol li {margin-left: 35px;} affects~items of ordered lists~the whole page~unordered items
+border:3px dashed red gives~a red dashed border~a red solid border~a dotted 1px border
+Which sets image width?~width~size-x~length
+height:50% sets the image~height as a percentage~width to 50px~border to 50%
+The background property in ol {…} colors~the list background~the text only~the page title`]];
+const H=[
+`In https://cs.du.edu.eg/web/lec1.htm the domain name is~cs.du.edu.eg~https~web/lec1.htm
+In https://cs.du.edu.eg/web/lec1.htm the file name is~lec1.htm~web~cs.du.edu.eg
+Which part of a URL comes first?~transfer protocol~domain name~file name
+Why is 192.168.256.1 invalid?~a part is above 255~it has four parts~it uses periods
+You type a domain name. What finds its IP address?~DNS~HTML~URL
+Reading uchicago.edu from right to left starts with the~top level (edu)~computer name~file name
+Which pair is correct?~browser = client software~server = browsing software~ISP = markup language
+Which is a service on the Internet but is not the Web itself?~email~a web page~a web site
+How many values can each IP part take?~256~255~100
+TCP/IP is best described as~the standards networks agree on~a web browser~a page editor`,
+`Output of <B><I>Hi</I></B> is~bold italic Hi~underlined Hi~Hi on two lines
+Which is nested correctly?~<B><U>A</U></B>~<B><U>A</B></U>~<B><U>A<B><U>
+<title>CV</title> inside head shows CV in~the browser tab~the page body~an image
+Which gives white text on black?~<BODY BGCOLOR="black" TEXT="white">~<BODY COLOR="black" BG="white">~<BODY TEXT="black" BGCOLOR="white">
+How many lines does A<BR>B<BR>C show?~3~1~2
+<FONT SIZE=5 COLOR="red">A</FONT> shows A~in red with size 5~in size red~as heading 5
+<IMG SRC="a.jpg" ALT="Cat"> when a.jpg is missing shows~Cat~a.jpg is created~nothing can load
+Which is a correct image tag?~<IMG SRC="p.png" WIDTH=100>~<IMG HREF="p.png">~<IMG>p.png</IMG>
+<!-- <B>Hi</B> --> displays~nothing~Hi in bold~the tags as text
+<marquee direction="right">Go</marquee> makes Go~move to the right~align right and stop~blink`,
+`<tr><td>A</td><td>B</td></tr> creates~1 row with 2 cells~2 rows with 1 cell~2 tables
+<td colspan="3"> makes the cell~span 3 columns~span 3 rows~3 pixels wide
+<td rowspan="2"> makes the cell~span 2 rows~span 2 columns~repeat twice
+The second item of <ol start="5" type="A"> is marked~F~B~6
+The first item of <ol type="i" start="4"> is marked~iv~IV~4
+<ul type="circle"> shows~hollow circles~numbers~squares
+Which makes a working link?~<a href="x.htm">Go</a>~<a src="x.htm">Go</a>~<link="x.htm">Go
+In <dl>, the term is written in~<dt>~<dd>~<li>
+Where does a nested <ul> go?~inside an <li>~inside an <a>~before <html>
+Space between two cells is changed by~cellspacing~cellpadding~colspan`,
+`<form action="save.php" method="post"> sends data to~save.php~post.html~the same page only
+Submitting a GET form with name=Ali gives a URL containing~?name=Ali~#Ali=name~/post/Ali
+<input type="radio" name="g"> twice allows choosing~one~two~none
+Two checkboxes allow choosing~both of them~only one~neither
+<input type="text" maxlength="5"> accepts at most~5 characters~5 words~5 lines
+<textarea rows="4" cols="30"> shows~4 lines, 30 wide~30 lines, 4 wide~4 boxes
+<option value="v">Volvo</option> the user sees~Volvo~v~value
+Which pre-selects an option?~<option selected>~<option checked>~<option active>
+<input type="submit" value="Send"> shows a button labeled~Send~submit~value
+Which hides typed characters?~type="password"~type="hidden"~type="secret"`,
+`<p style="color:red">A</p> with p{color:blue} shows~red~blue~black
+An internal p{color:green} against an external p{color:blue} gives (lecture priority)~green~blue~both
+<p id="a">A</p> with p{color:blue} and #a{color:red} shows~red~blue~black
+Which rule is valid?~p {color: red;}~p (color = red)~{p: color red}
+Which colors only the element with id="top"?~#top{color:red}~.top{color:red}~top{color:red}
+*{color:black} and h1{color:red}: h1 is~red~black~invisible
+Correct internal CSS is~<style> p{color:red;} </style>~<css> p{color:red;} </css>~<p style> color:red </p>
+Inside an external .css file you write~rules only~<style> tags~<link> tags
+Correct inline CSS is~<h1 style="color:red;">~<h1 color:"red">~<h1 style={color=red}>
+table {border: 1px solid #C00;} sets~a solid 1px border~a 1px margin~a dashed border`,
+`<div><span><p>X</p></span></div>: which rule colors X?~div p~div > p~p > div
+body > p applies to p in~<body><p>~<body><div><p>~<body><td><p>
+h1.black matches~<h1 class="black">~<h1 id="black">~<p class="black">
+.a{color:red} affects~all elements with class a~only the first one~only links
+h1, p {color:red} colors~both h1 and p~p inside h1~h1 inside p
+ul em {color:red} colors~em inside a ul~every ul~every em
+font: italic small-caps bold 15px georgia; sets the size to~15px~georgia~bold
+font-family: georgia, garamond, serif; uses garamond when~georgia is unavailable~always~serif is missing
+text-transform: lowercase turns HTML into~html~Html~HTML
+background-position: right top places the image at the~top right~bottom left~center`,
+`table {border-collapse: collapse; width: 100%;} makes the table~full width with single borders~half width~borderless
+th {background-color: #4CAF50; color: white;} gives~white text on green~green text on white~white cells
+td.a {border-style: dotted;} applies to~<td class="a">~<td id="a">~every <a>
+table.one means~a table with class one~the first table only~a table with id one
+ul li {margin: 5px;} affects~items in unordered lists~the ul box only~ordered items
+ol {background: #ff9999; padding: 20px;} styles~the whole ordered list~each word~unordered lists
+ol.c {list-style-type: upper-roman;} item 3 is marked~III~iii~C
+img {border: 3px dashed red;} draws~a dashed red border~a solid red border~3 borders
+<img style="height:100px; width:150px"> is~wider than tall~taller than wide~a square
+Cells with padding: 10px have~10px inside the border~10px between tables~a 10px border`];
+const N=['Internet & Web','Introduction to HTML','Tables, Lists & Links','HTML Forms','CSS Introduction','Styling with CSS','CSS Tables & Lists'];
+const I=['🌐','🏷️','🔗','🧾','🎨','🖌️','📊'];
+const X=`الإنترنت بيربط مئات الآلاف من الشبكات
+مفيش شركة واحدة بتملك الإنترنت
+اسمه الشائع طريق المعلومات السريع
+بدأ كمشروع لوزارة الدفاع
+الويب مجرد خدمة شغالة على الإنترنت
+الموقع صفحات مترابطة ليها موضوع واحد
+المتصفح برنامج client
+السيرفر بيقدّم الصفحات، والتصفح بالـ browser
+عنوان IPv4 أربع أجزاء
+كل جزء من 0 لـ 255
+DNS بيربط اسم الدومين بالـ IP
+الدومين بيتقري من اليمين للشمال
+URL هو العنوان الدقيق للصفحة
+الإيميل من خدمات الإنترنت
+ISP بيديك خدمة اتصال مش ملكية
+TCP/IP: بروتوكول التحكم في النقل وبروتوكول الإنترنت
+الصفحة الرئيسية اسمها home page
+Netscape متصفح، والباقي شركات خدمة
+ISP يعني مزود خدمة الإنترنت
+الويب معلومات متقسمة لصفحات
+IP يعني Internet Protocol
+أربع أجزاء وكل جزء أقصاه 255
+32 bit يعني حوالي 4.2 مليار
+URL يعني محدد موقع المورد الموحد
+البروتوكول هو اللي قبل ://
+edu معناها مؤسسة تعليمية
+HTTP: بروتوكول نقل النص التشعبي
+برنامج DNS بيشتغل على domain name server
+باسوورد المستخدم مش جزء من العنوان
+الطلبة بيتصلوا من خلال شبكة LAN
+الدومين هو cs.du.edu.eg اللي بعد ://
+اسم الملف آخر جزء lec1.htm
+البروتوكول بييجي الأول
+أقصى قيمة للجزء 255
+DNS بيحوّل الدومين لـ IP
+من اليمين أول حاجة edu
+المتصفح برنامج على جهاز المستخدم (client)
+الإيميل خدمة على الإنترنت منفصلة عن الويب
+من 0 لـ 255 يعني 256 قيمة
+TCP/IP معايير الاتصال بين الشبكات
+HTML اختصار HyperText Markup Language
+الامتداد htm أو html
+التاج بين < >
+فيه تاجات من غير إغلاق زي <BR>
+HTML مش بتفرق بين الكابيتال والسمول
+NotePad محرر نصوص فينفع
+العنوان مكانه HEAD مش BODY
+البوكمارك بياخد اسمه من TITLE
+تاج الإغلاق فيه /
+التعليقات مش بتظهر في الصفحة
+BGCOLOR للون الخلفية
+TEXT بيحدد لون النص
+ALT نص بديل للصورة
+<BR> سطر جديد ومالوش إغلاق
+marquee بيحرك النص
+<B> للـ bold، و<I> مائل، و<U> خط تحت
+<U> يعني underline
+<I> يعني italic
+<BR> كسر سطر، <P> فقرة
+المقاسات من 1 لـ 7
+FACE بيغير نوع الخط
+H1 أكبر عنوان وH6 أصغر واحد
+التوسيط بـ ALIGN=CENTER
+التعليق بيتكتب <!-- -->
+الصورة بتاج IMG وخاصية SRC
+الإطار بخاصية BORDER
+loop بيحدد عدد التكرار
+direction بيحدد اتجاه الحركة
+<P> بيأثر على الفقرة كلها
+BASEFONT بيحدد الحجم الأساسي
+<B> عريض و<I> مائل مع بعض
+التاج اللي اتفتح الأخير يتقفل الأول
+title بيظهر في تاب المتصفح
+BGCOLOR للخلفية وTEXT للنص
+كل <BR> بيبدأ سطر جديد
+SIZE للمقاس وCOLOR للون
+ALT بيظهر لو الصورة مش موجودة
+الصورة بـ SRC ومالهاش تاج إغلاق
+اللي جوه التعليق مش بيتعرض
+direction=right يعني يتحرك لليمين
+الجدول صفوف وأعمدة
+<tr> صف، والخلية <td>
+td يعني table data
+th عريض ومتوسط تلقائيًا
+cellspacing المسافة بين الخلايا
+cellpadding المسافة جوه الخلية
+colspan بيدمج أعمدة
+rowspan بيدمج صفوف مش أعمدة
+<ul> غير مرتبة، <ol> مرتبة
+الشكل الافتراضي disc
+ol لما الترتيب مهم
+start بيحدد رقم البداية
+dt المصطلح وdd تعريفه
+ينفع قايمة جوه قايمة
+الصورة جوه <a> بتبقى لينك
+الجدول تاجه <table>
+<tr> يعني table row
+<th> خلية العنوان
+المسافة بين الإطار والمحتوى cellpadding
+دمج الصفوف بـ rowspan
+3 أنواع: ordered وunordered وdescription
+الأنواع: ordered وunordered وdescription
+عناصر ul وol بـ <li>
+أنواع ul: disc وcircle وsquare
+A حروف كابيتال
+i أرقام رومانية صغيرة
+قايمة الوصف <dl>
+اللينك تاجه <a>
+العنوان بيتكتب في href
+حط <img> جوه <a>
+صف واحد فيه خليتين
+colspan بيمد الخلية على أعمدة
+rowspan بيمد الخلية على صفوف
+A, B, C, D, E فالبداية 5 هي E والتاني F
+type=i أرقام رومانية صغيرة، و4 هي iv
+circle دايرة فاضية
+اللينك بـ <a href>
+dt للمصطلح وdd للتعريف
+القايمة المتداخلة مكانها جوه li
+cellspacing بين الخلايا
+الفورم لإدخال بيانات المستخدم
+ممنوع فورم جوه فورم
+الصفحة ممكن يبقى فيها كذا فورم
+الافتراضي GET
+GET بيبعت البيانات بعد ? في العنوان
+ACTION مكان إرسال البيانات
+checkbox بيسمح بأكتر من اختيار
+radio اختيار واحد بس في المجموعة
+نفس الـ name بيجمعهم في مجموعة
+password بيخفي الحروف
+RESET بيرجع القيم الأصلية ومش بيبعت
+textarea لكذا سطر
+legend عنوان الـ fieldset
+SELECT قايمة منسدلة
+label مفيد لقارئ الشاشة
+خصائص الفورم ACTION وMETHOD وENCTYPE
+POST بيبعت على standard input
+من غير ACTION بيبعت لنفس الصفحة
+MAILTO بيبعت البيانات بالإيميل
+<input> أكتر عنصر مستخدم
+شكل input حسب type
+text لسطر واحد
+checkbox للاختيار المتعدد
+radio لاختيار واحد
+maxlength أقصى عدد حروف
+reset بيرجع القيم الأولى
+الحجم بـ rows وcols
+fieldset بيجمع البيانات المرتبطة
+عناصر select بـ <option>
+multiple بيسمح بأكتر من اختيار
+اسمه 'save.php' لأنه قيمة action
+GET بيظهر البيانات كده ?name=value
+radio بنفس الاسم يختار واحد بس
+كل checkbox مستقل
+maxlength بيعد الحروف
+rows عدد السطور وcols العرض
+المستخدم بيشوف النص اللي بين التاجين
+الاختيار المسبق بـ selected
+value هي النص اللي على الزرار
+type=password بيخفي الحروف
+CSS يعني Cascading Style Sheets
+CSS معيار من W3C
+العكس: HTML للبناء وCSS للشكل
+القاعدة: selector {property: value;}
+الـ universal هو * مش #
+id بيبدأ بـ #
+internal بيتكتب في <style> جوه head
+ملف خارجي امتداده .css
+ملف واحد يخدم كل الصفحات
+inline بيتكتب على العنصر من غير selector
+inline متعب في المواقع الكبيرة
+inline أعلى أولوية
+حسب المحاضرة internal أولى من external
+تعديل مكان واحد أسهل
+CSS بتعمل borders وصور خلفية
+CSS بتوصف شكل عناصر HTML
+color هي الخاصية (property)
+h1 هو الـ selector
+red هي القيمة (value)
+* بيختار كل العناصر
+# للـ id والنقطة للـ class
+اسم العنصر لوحده يبقى element selector
+المذكور 5 فئات
+3 طرق: inline وinternal وexternal
+الربط بـ <link rel="stylesheet">
+inline بخاصية style
+الحالة زي hover اسمها pseudo-class
+جزء من العنصر يبقى pseudo-element
+<link> مكانه head
+ملف CSS بيتخزن فالصفحات تحمل أسرع
+inline أقوى من قاعدة الـ head
+حسب المحاضرة internal أولى
+id أقوى من اسم العنصر
+القاعدة: {property: value;}
+# بيختار بالـ id
+h1 أدق من * فبيكسب
+CSS بتتكتب جوه <style>
+الملف الخارجي فيه قواعد CSS بس
+inline: style="property:value;"
+solid خط متصل بسمك 1px
+الـ class بيبدأ بنقطة
+h1.black لعناصر h1 بس
+ul em أي em جوه ul
+> معناها ابن مباشر
+الفاصلة بتجمع الـ selectors
+attribute selector بيعتمد على الخصائص
+font-style: italic للمائل
+font-variant: small-caps
+font-weight للسُمك، والحجم font-size
+font اختصار لكذا خاصية
+hex مسموح زي #FF0000
+background-color للخلفية، والنص color
+text-align: center للتوسيط
+uppercase بيكبر كل الحروف
+word-spacing بين الكلمات مش الحروف
+نوع الخط font-family
+السُمك font-weight
+الحجم font-size
+المسافة يعني descendant (أي مستوى)
+> يعني child مباشر
+الفاصلة يعني grouping
+النقطة معناها class
+لون النص color
+الهيكس بيبدأ بـ # مع 3 أو 6 خانات
+الصيغة rgb(r,g,b) بأقواس وفواصل
+صورة الخلفية background-image
+منع التكرار no-repeat
+capitalize أول حرف من كل كلمة
+letter-spacing بين الحروف
+اليمين text-align:right
+p جوه div في أي مستوى
+لازم p يكون ابن مباشر لـ body
+h1.black يعني h1 وclass="black"
+.a بتأثر على كل عناصر الـ class
+الفاصلة بتطبق على الاتنين
+ul em يعني em جوه ul
+الحجم هو القيمة اللي بالـ px
+الخط التالي بيتستخدم لو اللي قبله مش موجود
+lowercase كل الحروف صغيرة
+right top يعني فوق يمين
+border-collapse ليها collapse وseparate
+separate بيفصل الحدود، collapse بيدمجها
+width: 100% بيحدد عرض الجدول
+height ينفع مع th
+color للنص مش للخلفية
+background-color بتلون العناوين
+caption عنوان الجدول
+list-style-type شكل العلامة
+upper-roman يعني I, II, III
+lower-alpha يعني a, b, c صغيرة
+list-style-image بتحط صورة كعلامة
+ستايل ul بيأثر على القايمة كلها
+ستايل li بيأثر على العناصر
+CSS بتحدد عرض وطول الصورة
+0px يعني مفيش إطار
+الدمج بـ border-collapse: collapse
+المنقط border-style: dotted
+المسافة جوه الخلية padding
+السُمك border-width
+الطول خاصيته height
+solid خط متصل أسود 1px
+ul.a يعني ul وclass="a"
+square علامة غير مرتبة
+lower-alpha يعني a, b, c
+الصيغة list-style-image: url()
+ol li عناصر القوايم المرتبة
+dashed متقطع ولونه red
+عرض الصورة width
+النسبة % بتتطبق على الطول
+background هنا لخلفية القايمة
+collapse بيدمج الحدود و100% بياخد العرض كله
+background للخلفية وcolor للنص
+td.a يعني td وclass="a"
+النقطة يعني class اسمه one
+ul li عناصر القوايم غير المرتبة
+الخلفية على القايمة المرتبة كلها
+upper-roman: العنصر التالت III
+dashed متقطع ولونه red
+العرض 150 أكبر من الطول 100
+padding مسافة جوه الإطار`.split('\n');
+X.splice(0,80,...`الإنترنت شبكة شبكات: آلاف الشبكات المستقلة متوصلة ببعض بنفس البروتوكولات
+كل شبكة ليها مالك بيديرها، لكن مفيش جهة واحدة مالكة الكل
+لأنه طريق سريع لنقل المعلومات بين أي مكانين في العالم
+بدأ بشبكة ARPANET اللي موّلتها وزارة الدفاع الأمريكية
+الإنترنت هو الشبكة نفسها، والويب صفحات بتتنقل فوقها زي ما الإيميل بيتنقل
+اللي بيخليها موقع إن الصفحات مربوطة بلينكات وبتدور حوالين موضوع واحد
+المتصفح هو اللي بيطلب الصفحة ويستقبلها، واللي بيطلب اسمه client
+السيرفر بيستنى الطلبات ويرد بالصفحات، لكن المستخدم بيتصفح بالمتصفح
+IPv4 عبارة عن 4 أرقام بينهم نقط زي 192.168.1.1
+كل جزء 8 bits، وأكبر رقم فيهم 255 فمستحيل يوصل 999
+الناس بتحفظ أسماء والأجهزة بتتعامل بأرقام، فـ DNS بيترجم بينهم
+أعم جزء على اليمين (edu) وكل ما تروح شمال تخصص أكتر لحد الجهاز
+URL فيه البروتوكول والسيرفر والمسار، فبيحدد صفحة واحدة بالظبط
+الإيميل بيستخدم الإنترنت في نقل الرسايل، فهو خدمة من خدماته
+ISP بيأجرلك توصيلة باشتراك، ومحدش يقدر يبيع الإنترنت نفسه
+TCP بيقسم البيانات ويتأكد إنها وصلت، وIP بيوجه كل جزء لعنوانه
+home page هي أول صفحة بتفتح ومنها بتوصل لباقي الموقع
+Netscape برنامج بيعرض الصفحات، أما Prodigy وAT&T فبيقدموا خدمة اتصال
+ISP شركة بتوصلك بالإنترنت، فهي مزود الخدمة مش برنامج ولا نظام
+وحدة الويب هي الصفحة، أما IP فعنوان وmodem جهاز
+IP هو البروتوكول المسؤول عن عنونة الأجهزة وتوجيه البيانات
+300 أكبر من 255، و10.20.30 ناقص جزء، فالصح 106.29.242.17
+العنوان 32 bit، و2 أس 32 حوالي 4.3 مليار (المقرب في الاختيارات 4.2)
+موحد لأن ليه صيغة ثابتة، ومحدد لأنه بيقول المورد فين وتوصله إزاي
+أول جزء قبل :// هو طريقة الاتصال، وبعده اسم السيرفر ثم الملف
+edu امتداد مخصص للجامعات والمدارس
+بينقل صفحات HyperText اللي فيها لينكات بين السيرفر والمتصفح
+الكمبيوتر اللي شغال عليه DNS وظيفته يرد على أسئلة أسماء الدومين
+URL فيه بروتوكول ودومين ومسار، ومدير الباسوورد برنامج ملوش دعوة بالعنوان
+الجامعة موصلة شبكتها المحلية بالإنترنت، فالطالب بيعدي من خلالها
+الدومين هو اسم السيرفر: بعد :// وقبل أول /
+اسم الملف آخر حاجة بعد آخر /، وweb قبله فولدر
+العنوان بيبدأ بـ https علشان المتصفح يعرف يتصل إزاي قبل ما يدور على المكان
+كل جزء 8 bits يعني أقصاه 255، و256 خارج المدى
+الأجهزة محتاجة رقم IP، وDNS هو اللي عنده جدول الأسماء وأرقامها
+بنبدأ من الأعم edu وبعدين uchicago
+المتصفح على جهازك بيطلب، فهو client، والسيرفر هو اللي بيرد
+الإيميل ليه بروتوكولاته الخاصة ومش محتاج صفحات علشان يشتغل
+من 0 لـ 255 مع حساب الصفر يبقى 256 قيمة
+TCP/IP قواعد متفق عليها علشان أي جهازين مختلفين يفهموا بعض
+HyperText نص فيه لينكات، وMarkup علامات بتوصف أجزاء الصفحة
+الامتداد ده اللي بيخلي المتصفح يعرض الملف كصفحة مش نص عادي
+الأقواس < > بتفرق الأوامر عن النص اللي هيتعرض
+تاجات زي <BR> و<IMG> مفيهاش محتوى جواها، فمش محتاجة تتقفل
+المتصفح بيقرا <b> و<B> بنفس المعنى
+ملف HTML نص عادي، فأي محرر نصوص يقدر يكتبه
+BODY للمحتوى الظاهر، أما title فمعلومة عن الصفحة ومكانها HEAD
+لما تحفظ صفحة المتصفح بيسمي المفضلة بالعنوان اللي في TITLE
+علامة / هي اللي بتقول للمتصفح إن تأثير التاج خلص
+التعليق ملاحظة للمبرمج والمتصفح بيتجاهله
+BG اختصار background، فالخاصية بتلون خلفية الصفحة كلها
+TEXT على BODY بيتطبق على كل نص الصفحة ما لم يتغير محليًا
+ALT بيظهر لو الصورة فشلت، وبيقراه قارئ الشاشة
+<BR> بيكسر السطر بس، ومالوش محتوى فمفيش </BR>
+marquee تاج مخصص لتحريك المحتوى على الشاشة
+B من bold، أما I للمائل وU للخط التحتي
+U من underline، أما P بيعمل فقرة
+I من italic، أما B للعريض وBR لسطر جديد
+BR من break: سطر جديد بس، أما P فقرة بمسافة وHR خط أفقي
+FONT ليه 7 مقاسات ثابتة، والافتراضي 3
+الخاصية اسمها FACE لأنها بتحدد شكل الخط، وTYPE وNAME مش من خصائص FONT
+الأرقام بتعبر عن مستوى العنوان: H1 الرئيسي وH6 أصغره، ومفيش H7
+ALIGN هي خاصية المحاذاة، وTEXT للون
+المتصفح بيتجاهل أي حاجة بين <!-- و-->، أما // فهتظهر كنص
+IMG هو التاج وSRC مسار الملف، وHREF بتاعة اللينكات
+BORDER رقم بيحدد سمك الإطار حوالين الصورة بالبكسل
+loop معناها عدد اللفات، وwidth للعرض وdirection للاتجاه
+direction بتاخد left أو right، أما loop للتكرار
+P تاج على مستوى الفقرة، فالمحاذاة بتشمل كل سطورها
+BASEFONT بيحط حجم افتراضي للنص كله، وباقي المقاسات بتتحسب عليه
+التاجين متداخلين فالنص بياخد التأثيرين مع بعض
+آخر تاج تفتحه لازم تقفله الأول، وB>U>A/U>/B محققة ده
+title مش جزء من محتوى الصفحة، فبيظهر على التاب
+BGCOLOR للخلفية (أسود) وTEXT للكلام (أبيض)، والعكس هيدي النتيجة معكوسة
+فيه كسرين <BR> بيقسموا A وB وC على 3 سطور
+SIZE=5 مقاس من 7 وCOLOR لون، ومفيش حاجة فيهم بتخليه عنوان
+المتصفح مش لاقي الملف فبيعرض النص البديل ومش بيعمل ملف
+IMG تاج فاضي بياخد المسار في SRC، فمفيش </IMG> ولا HREF
+كل اللي جوه التعليق، حتى التاجات، المتصفح بيتجاهله
+direction بتحدد الاتجاه اللي النص ماشي ناحيته، مش محاذاة`.split('\n'));
+// best result of every round, kept in this browser
+let S={};try{S=JSON.parse(localStorage.getItem('wdq'))||{}}catch(e){}
+const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function total(i){let ok=0,st=0,pt=0;for(let r=0;r<4;r++){const v=S[i+'-'+r];if(v){ok+=v.ok;st+=v.st;pt+=v.score}}return `${ok}/40 correct, ${pt} points, ★ ${st}/12`}
+const show=s=>s.v=='r'?rounds(s.i):s.v=='q'?start(s.i,s.r):home();
+function go(s){history.pushState(s,'');show(s)}
+onpopstate=e=>show(e.state||{v:'h'});
+const menu=()=>history.go(history.state.v=='q'?-2:-1);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const app=document.getElementById('app');let G,tick,mute=false,ac;
+function el(t,x,p=app,c){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e}
+function btn(x,f,p=app,c){const b=el('button',x,p,c);b.onclick=f;return b}
+// soft chime: each note fades in and out so there is no click
+function chime(good){if(mute)return;try{ac=ac||new AudioContext();ac.resume();(good?[523.25,659.25,783.99]:[329.63,261.63]).forEach((f,k)=>{const t=ac.currentTime+k*(good?.09:.16),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch(e){}}
+function clear(){app.textContent='';scrollTo(0,0)}
+function sound(p){const b=btn(mute?'Sound off':'Sound on',()=>{mute=!mute;b.textContent=mute?'Sound off':'Sound on'},p,'pill')}
+function home(){clear();sound(app);el('h1','Web Design Quiz');el('p','Pick a chapter. No time limit. Streaks earn more points.',app,'sub');
+N.forEach((n,i)=>el('small',total(i),btn(`${I[i]}  Chapter ${i+1} · ${n}`,()=>go({v:'r',i}),app,'ch')))}
+function rounds(i){clear();el('h1',`Chapter ${i+1}`);el('p',N[i],app,'sub');
+el('p',total(i),app,'sub');
+[0,1,2,3].forEach(r=>{const v=S[i+'-'+r];el('small',v?`${star(v.st)}  ${v.ok}/10, ${v.score} points`:`${star(0)}  Not played yet`,btn(`Round ${r+1} · 10 questions`,()=>go({v:'q',i,r}),app,'ch'))});btn('← Back',()=>history.back(),app,'back')}
+function start(i,r){const qs=r==3?H[i].split('\n').map((line,j)=>{const [q,...o]=line.split('~');return{why:X[i*40+30+j],q,type:'Multiple Choice',right:o[0],opts:mix(o)}}):D[i].flatMap((block,k)=>block.split('\n').slice(r*5,r*5+5).map((line,j)=>{const [q,...o]=line.split('~');
+return{why:X[i*40+k*15+r*5+j],q,type:k?'Multiple Choice':'True or False',right:k?o[0]:(o[0]=='T'?'True':'False'),opts:k?mix(o):['True','False']}}));
+G={i,r,qs:mix(qs),n:0,score:0,streak:0,best:0,ok:0,marks:[],log:[]};ask()}
+// puts long links and code in their own box so they never overflow the card
+function fmt(node){const parts=node.textContent.split(/(https?:\/\/\S+|<.+>|\{.+\})/);node.textContent='';
+parts.forEach((p,k)=>{if(!p.trim())return;if(k%2){const c=el('code',p,node,p.length>16?'long':'');c.dir='ltr'}else node.append(p)})}
+function ask(v=G.n){clear();const x=G.qs[v],old=G.log[v],hud=el('div','',app,'hud');
+const sc=el('span',`Score ${G.score}`,hud,'pill');const st=el('span',`Streak ${G.streak}`,hud,'pill');sound(hud);
+const dots=el('div','',app,'dots');for(let k=0;k<10;k++){const d=el('i','',dots,G.marks[k]||'');d.onclick=()=>{if(d.className=='r')ask(k)}}
+const c=el('div','',app,'card');el('small',`${x.type} · ${v+1} of 10`,c);fmt(el('h2',x.q,c,'q'));
+const bs=x.opts.map((o,k)=>btn(`${x.opts.length>2?'ABC'[k]:o[0]}  ·  ${o}`,()=>answer(o),c));
+// colors the choices and explains a wrong one; also used to revisit a question
+function reveal(pick,msg){const good=pick===x.right;bs.forEach((b,k)=>{b.disabled=true;if(x.opts[k]===x.right)b.className='ok';else if(x.opts[k]===pick)b.className='no'});
+el('p',msg,c);if(!good){const w=el('p',x.why,c,'ar');w.dir='rtl';w.lang='ar'}
+btn(v<G.n?'Next question':G.n==9?'See results':'Next question',()=>{if(v<G.n)ask(v+1);else if(G.n==9)finish();else{G.n++;ask()}},c,'next');
+if(v<G.n)btn('Return to current question',()=>ask(),c,'next')}
+function answer(pick){if(G.log[v])return;const good=pick===x.right;G.log[v]={x,pick};let msg;
+if(good){G.streak++;G.ok++;const pts=100+(G.streak-1)*10;G.score+=pts;msg=`Correct! +${pts}`}
+else{G.streak=0;msg=`Wrong! Answer: ${x.right}`}
+G.best=Math.max(G.best,G.streak);G.marks[v]=good?'g':'r';dots.children[v].className=G.marks[v];sc.textContent=`Score ${G.score}`;
+st.textContent=`Streak ${G.streak}`;chime(good);if(good)burst();reveal(pick,msg)}
+if(old)reveal(old.pick,old.pick===x.right?'Correct!':`You chose: ${old.pick}. Answer: ${x.right}`);
+if(v>0)btn('Previous question',()=>ask(v-1),c,'next');
+btn('← Back',()=>history.back(),app,'back')}
+function finish(){clear();const c=el('div','',app,'card'),stars=G.ok>=9?3:G.ok>=7?2:G.ok>=5?1:0;
+const k=G.i+'-'+G.r,old=S[k];if(!old||G.ok>old.ok||(G.ok==old.ok&&G.score>old.score)){S[k]={ok:G.ok,score:G.score,st:stars};try{localStorage.setItem('wdq',JSON.stringify(S))}catch(e){}}
+el('div',star(stars),c,'big');el('h2','Quiz complete',c);el('div',G.score,c,'big');el('small',`Correct ${G.ok} of 10 · Best streak ${G.best}`,c);
+btn('Play again',()=>start(G.i,G.r),c,'next');btn('Back to rounds',()=>history.back(),c,'next');btn('Main menu',menu,c,'next');
+el('h2','Review your answers',app,'rh');const dots=el('div','',app,'dots');
+G.log.forEach(({x,pick},n)=>{const good=pick===x.right,d=el('div','',app,'card rv '+(good?'good':'bad')),dot=el('i','',dots,good?'g':'r');if(!good)dot.onclick=()=>d.scrollIntoView({behavior:'smooth'});fmt(el('b',`${n+1}. ${x.q}`,d));
+if(good)el('p',`✓ Your answer: ${pick}`,d);else{el('p',`✗ You chose: ${pick}`,d);el('p',`✓ Correct answer: ${x.right}`,d);const w=el('p','ليه؟ '+x.why,d,'ar');w.dir='rtl';w.lang='ar'}})}
+// star explosion on a correct answer
+function burst(){for(let k=0;k<28;k++){const s=document.createElement('span'),a=k/28*6.283,d=90+Math.random()*150;s.textContent='★';s.style.cssText=`position:fixed;left:50%;top:45%;pointer-events:none;z-index:9;font-size:${14+Math.random()*22}px;color:${['#ffc83d','#ff8fb8','#a98be8'][k%3]}`;document.body.append(s);s.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(220deg) scale(1.2)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
+// the player picks the tap sound: bubble, bell or click
+const TAPS=['Bubble','Bell','Click'];let kind=0;
+function tap(){if(mute)return;try{ac=ac||new AudioContext();ac.resume();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
+if(kind==2){const n=Math.floor(ac.sampleRate*.025),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/n,4);const src=ac.createBufferSource();src.buffer=buf;g.gain.value=.25;src.connect(g);src.start(t);return}
+const o=ac.createOscillator(),len=kind?.6:.11;o.type=kind?'triangle':'sine';o.frequency.setValueAtTime(kind?1046.5:300,t);if(!kind)o.frequency.exponentialRampToValueAtTime(750,t+.09);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);o.start(t);o.stop(t+len+.02)}catch(e){}}
+if(!history.state)history.replaceState({v:'h'},'');show(history.state);
+</script>
+</body>
+</html>
